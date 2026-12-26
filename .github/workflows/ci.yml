@@ -1,0 +1,14 @@
+name: Zork Check & Build
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install zorkc
+        run: cargo install zorkc
+      - name: Check & Build SupplyChainLedger
+        run: |
+          zorkc check supply_chain.zork
+          zorkc build supply_chain.zork --target all -o out
